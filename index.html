@@ -93,6 +93,20 @@ h2{font-size:20px;margin:20px 0 4px}
 .pick #vao{min-height:42px;padding:8px;font-size:15px}
 .hello b{font-size:17px}.hello small{font-size:12px}.hello button{font-size:13px;padding:4px 10px;min-height:0;width:auto}
 .bar{height:12px;width:60%;margin:8px auto 0}.bar b{font-size:10px;line-height:12px}
+/* phóng to trên máy tính */
+main{zoom:var(--z,1)}
+@media (min-width:700px){
+main{max-width:760px}
+.top{font-size:19px}.q{font-size:23px}.tag{font-size:17px;top:-17px}
+.opt,.topic{font-size:21px}.key{width:44px;height:44px;font-size:20px}
+.big{font-size:21px}.fb{font-size:20px}.buddy{font-size:52px;margin-top:10px}
+.dots i{width:15px;height:15px}.bar{height:16px}.bar b{font-size:13px;line-height:16px}
+.pick .names{max-width:580px}.pick .names button{height:46px;min-height:46px;font-size:17px}.pick h1{font-size:28px}.pick #vao{font-size:19px;min-height:50px}
+.hello b{font-size:22px}.hello small{font-size:15px}.hello button{font-size:16px}
+.tile span{font-size:28px}.tile b{font-size:15px}.tile.wide span{font-size:96px}.tile.wide b{font-size:34px}
+.rk li{font-size:18px;grid-template-columns:38px 130px minmax(0,1fr) 88px}.rk .sc{font-size:17px}
+#climb{max-height:calc(62vh / var(--z,1))}
+}
 </style></head><body>
 <main id="app"></main><canvas id="fx"></canvas><div id="cheer" hidden></div>
 <script>
@@ -336,4 +350,20 @@ function tick(){
   raf=parts.length?requestAnimationFrame(tick):0;
 }
 pickName();
-</script></body></html>
+</script><script>
+/* tự chỉnh cỡ theo màn hình, màn câu hỏi không bị tràn */
+(function(){
+  const m=document.getElementById('app');
+  function fit(){
+    m.style.setProperty('--z',1);
+    if(innerWidth<700)return;
+    let z=Math.max(1,Math.min(1.25,innerWidth/800));
+    if(m.querySelector('.card.ask')) z=Math.max(.9,Math.min(1.35,innerWidth/800,innerHeight/m.getBoundingClientRect().height));
+    m.style.setProperty('--z',z.toFixed(3));
+  }
+  new MutationObserver(()=>requestAnimationFrame(fit)).observe(m,{childList:true});
+  addEventListener('resize',fit);
+  fit();
+})();
+</script>
+</body></html>
