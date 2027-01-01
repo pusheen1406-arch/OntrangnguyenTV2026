@@ -200,9 +200,9 @@ function home(){
   add(6,'🧩',NAMES[6],'#e5dbff');add(7,'🌳',NAMES[7],'#c3fae8');add(8,'❓',NAMES[8],'#ffdeeb');
   const hello=el('div','hello'),who=el('div');who.append(el('small',null,'Xin chào'),el('b',null,USER));
   hello.append(who,btn('',"Đổi tên",()=>{chosen='';pickName()}));
-  const rank=el('div','box');rank.append(rankList(ranking(BOARD)));
-  list.unshift(hello);list.push(grid,el('h2',null,'🏆 Bảng thi đua'),rank);
-  if(online())google.script.run.withSuccessHandler(b=>{merge(b);if(rank.isConnected)rank.replaceChildren(rankList(ranking(BOARD)))}).getBoard();
+  
+  list.unshift(hello);list.push(grid);
+  if(online())google.script.run.withSuccessHandler(b=>{merge(b)}).getBoard();
   screen(...list);
 }
 function start(c,name){
